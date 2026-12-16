@@ -580,12 +580,12 @@ def write(d: dict) -> Path:
 
 
 def main() -> None:
+    global AIRBNB_START, AIRBNB_LONG_NIGHTS
     ap = argparse.ArgumentParser()
     ap.add_argument("--sites", default=",".join(SOURCES))
     ap.add_argument("--start", default=AIRBNB_START, help="дата заезда для Airbnb, YYYY-MM-DD (по умолчанию %(default)s)")
     ap.add_argument("--nights", type=int, default=AIRBNB_LONG_NIGHTS, help="сколько ночей (по умолчанию %(default)s)")
     a = ap.parse_args()
-    global AIRBNB_START, AIRBNB_LONG_NIGHTS
     AIRBNB_START, AIRBNB_LONG_NIGHTS = a.start, a.nights
     OUT.mkdir(exist_ok=True)
     all_: list[dict] = []
